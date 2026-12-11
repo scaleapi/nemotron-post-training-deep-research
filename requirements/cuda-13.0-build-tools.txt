@@ -1,0 +1,10 @@
+# CUDA build tools at 13.0, to match torch's CUDA 13.0 runtime (torch 2.13.0+cu130, the vLLM build of the paper).
+# Install these AFTER vLLM:  pip install -r requirements/cuda-13.0-build-tools.txt
+# Without them, pip pulls 13.5 tools and vLLM fails at startup while it compiles a flashinfer kernel
+# ("CUDA compiler and CUDA toolkit headers are incompatible"). Tested on 2026-12-07 with the paper's vLLM build
+# and with vllm==0.27.1, on driver 580 (CUDA 13.0). nvidia-cuda-nvdisasm has no 13.0 release on PyPI; leave it.
+cuda-python>=13.0,<13.1
+cuda-bindings>=13.0,<13.1
+nvidia-cuda-crt>=13.0,<13.1
+nvidia-cuda-cccl>=13.0,<13.1
+nvidia-cuda-nvcc>=13.0,<13.1

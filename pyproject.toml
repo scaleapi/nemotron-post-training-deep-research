@@ -1,0 +1,30 @@
+[project]
+name = "dr-eval"
+version = "0.1.0"
+description = "Deep-research evaluation harness for Nemotron-3.5-Lightning-30B-A3B-DeepResearch (the paper's Table 2 setting)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"   # the eval ran CPython 3.12.13; the sandbox pins are 3.12 wheels
+license = { text = "Apache-2.0" }
+dependencies = [
+    "openai>=1.99",
+    "pydantic==2.13.5",        # tool-argument ValidationError text the model reads is pydantic's; pinned to the eval's
+    "pydantic-core==2.46.5",
+    "httpx>=0.27",
+    "tiktoken>=0.7",
+    "transformers>=5.15,<6",   # served-model tokenizer for the context-reset count (the eval's range)
+    "jinja2>=3.1",
+    "pyyaml>=6",
+    "litellm>=1.80,<1.106.3",  # judges; 1.106.3+ needs certifi>=2026.10.19, newer than the sandbox pin
+    "datasets>=3",             # scripts/prepare_data.py (HLE)
+    "huggingface_hub>=0.30",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.setuptools.packages.find]
+include = ["dr_eval*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

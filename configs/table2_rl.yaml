@@ -1,0 +1,43 @@
+# The eval setting of the paper's Table 2 RL row (Nemotron-3.5-Lightning-30B-A3B-DeepResearch after RL).
+# Every value here is what the paper's runs used. Change one and the numbers are no longer comparable.
+
+k: 3                 # samples per question; scores are avg@3
+concurrency: 64      # rollouts in flight per process (throughput only)
+max_turns: 400       # NeMo Gym max_steps; a context reset spends a step
+
+gen_kwargs:
+  max_tokens: 32768            # per-turn output cap; a turn cut here ends the rollout
+  temperature: 1.0
+  top_p: 0.95
+  tool_parser: qwen3_coder     # <function=...> XML, read from the content
+  use_qwen35: true
+  protocol: nemo_gym_ourtools  # Gym's system prompt + Explanation / Exact Answer / Confidence suffix
+  max_context_tokens: 97280    # 131072 - 32768 - 1024: the hard window
+  max_tool_response_length: 140000  # characters, middle-truncated
+  feed_reasoning_back: true    # past reasoning stays in the prompt
+  compaction:                  # reset to the last 3 tool rounds when the prompt passes token_limit
+    type: gym_reset_3
+    token_limit: 97280
+    max_compactions: 100000
+
+# Per-benchmark overrides of gen_kwargs.
+benchmarks:
+  hle: {}
+  gaia: {}
+  deepsearchqa: {}
+  browsecomp:
+    compaction:
+      type: gym_reset_3
+      token_limit: 50000       # earlier reset for BrowseComp (paper Section 3.2)
+      max_compactions: 100000
+
+# Tool fixes and guards of the RL training loop, on for this row. Set explicitly: unset means off.
+tool_rules:
+  DR_SEARCH_RETRY_UNQUOTED: "1"     # a quoted search with 0 results is re-run once without quotes
+  DR_PYTHON_PREIMPORTS: "1"         # common imports prepended to the code that runs
+  DR_PYTHON_EMPTY_OUTPUT_HINT: "1"  # a hint when a python cell prints nothing
+  DR_TOOL_DEDUP: "1"                # an exact repeat call is answered from memory with a note
+  DR_VISIT_DENY_SEARCH_ENGINES: "1" # visits to search-result pages are refused
+  DR_VISIT_BOTCHECK_ERROR: "1"      # bot-check pages are reported as errors
+  DR_SEARCH_STRIP_QUOTES: "0"
+  DR_REFUSAL_LIVELOCK_EXIT: "1"     # recorded for completeness; this loop has no refusal state

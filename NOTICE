@@ -1,0 +1,82 @@
+Nemotron post-training for deep research: evaluation code
+Copyright 2026 Scale AI
+
+This product is licensed under the Apache License 2.0 (the text is in LICENSE).
+
+It includes material from the projects below. No benchmark data is included in this repository:
+scripts/prepare_data.py downloads each benchmark from its own source, under that source's terms.
+
+Apache License 2.0 (the text is in LICENSE):
+
+- NVIDIA NeMo Gym (https://github.com/NVIDIA-NeMo/Gym), pinned at e446e4f,
+  responses_api_agents/browsecomp_agent/app.py: the BrowseComp agent's system prompt, answer format and loop
+  rules (dr_eval/protocol.py, dr_eval/loop.py, dr_eval/compaction.py), reimplemented and modified.
+- SkyRL (https://github.com/NovaSky-AI/SkyRL): the qwen3_coder / Qwen3.5 tool-call parser (dr_eval/parsing.py),
+  reimplemented.
+- Tongyi DeepResearch (https://github.com/Alibaba-NLP/DeepResearch), inference/tool_search.py and
+  inference/tool_visit.py: the page-extractor prompt and the search and visit result formats
+  (dr_eval/tools/search.py, dr_eval/tools/visit.py), reimplemented and modified.
+
+MIT License (the license texts follow below):
+
+- Humanity's Last Exam (https://github.com/centerforaisafety/hle), hle_eval/run_judge_results.py: the judge
+  prompt (dr_eval/grading/prompts/hle.py).
+- OpenAI simple-evals (https://github.com/openai/simple-evals), browsecomp_eval.py: the same judge prompt
+  (dr_eval/grading/prompts/hle.py) and the BrowseComp decryption (scripts/prepare_data.py).
+
+Other material:
+
+- DeepSearchQA (Google DeepMind): the autorater prompt in dr_eval/grading/prompts/deepsearchqa.py, and its
+  clarified copy in dr_eval/grading/prompts/deepsearchqa_prose_tolerant.py, are reproduced from Appendix A of
+  the benchmark paper (https://storage.googleapis.com/deepmind-media/DeepSearchQA/DeepSearchQA_benchmark_paper.pdf).
+  The google/deepsearchqa dataset is published under the Apache License 2.0.
+
+------------------------------------------------------------------------------------------------------------
+Humanity's Last Exam (https://github.com/centerforaisafety/hle)
+
+MIT License
+
+Copyright (c) 2025 centerforaisafety
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------------------------------------
+OpenAI simple-evals (https://github.com/openai/simple-evals)
+
+MIT License
+
+Copyright (c) 2024 OpenAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
